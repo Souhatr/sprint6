@@ -3,7 +3,7 @@
         <div class="col-md-4">
             @if(err==1) {
             <div class="alert alert-danger">
-                <strong>login ou mot de passe erronés..</strong>
+                <strong>{{message}}</strong>
             </div>
             }
                 <form>
@@ -16,9 +16,9 @@
                         <input type="password" name="password" [(ngModel)]="user.password" class="form-control">
                     </div>
                     <div class="row justify-content-md-center">
-                        <button type="button" (click)="onLoggedin()"
-                            class="btn btn-lg btn-primary mt-3">Connexion</button>
+                        <button type="button" (click)="onLoggedin()" class="btn btn-lg btn-primary mt-3">Connexion</button>
                     </div>
+                <p>Vous n'avez pas un compte? <a routerLink="/register" mb-4 >S'inscrire </a></p>
                 </form>
             </div>
         </div>

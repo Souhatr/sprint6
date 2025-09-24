@@ -8,6 +8,8 @@ import { ListeMarquesComponent } from './liste-marques/liste-marques.component';
 import { LoginComponent } from './login/login.component';
 import { ForbiddenComponent } from './forbidden/forbidden.component';
 import { parfumGuard } from './parfum.guard';
+import { RegisterComponent } from './register/register.component';
+import { VerifEmailComponent } from './verif-email/verif-email.component';
 
 export const routes: Routes = [
     {path: "parfums", component :  ParfumsComponent},
@@ -18,5 +20,7 @@ export const routes: Routes = [
     {path:"listeMarques",component:ListeMarquesComponent},
     {path: 'login', component: LoginComponent},
     {path: 'app-forbidden', component: ForbiddenComponent},
+    {path:'register',component:RegisterComponent},
+    {path: 'verifEmail', component: VerifEmailComponent},
     {path: "", redirectTo: "parfums", pathMatch: "full"}
 ];

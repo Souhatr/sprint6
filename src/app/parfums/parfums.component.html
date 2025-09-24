@@ -26,7 +26,11 @@
                         <td>{{parfum.nomParfum}}</td>
                         <td>{{parfum.prixParfum}}</td>
                         <td>{{parfum.dateCreation |date:'dd/MM/yyyy'}}</td>
-                        <td>{{parfum.marque?.nomMarque}}</td>
+                        @if(parfum.marque){
+                        <td>{{parfum.marque.nomMarque}}</td> }
+                        @else {
+                        <td>PAS DE MARQUE</td>
+                        }
                         @if(authService.isAdmin()){
                         <td><a class="btn btn-danger" (click)="supprimerParfum(parfum)">Supprimer</a></td>
                         <td><a class="btn btn-success" [routerLink]="['/updateParfum',parfum.idParfum]">Modifier</a></td>

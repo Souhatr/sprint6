@@ -16,7 +16,14 @@ export class AuthService {
   public loggedUser!: string;
   public isloggedIn: Boolean = false;
   public roles!: string[];
+  public regitredUser: User = new User();
   constructor(private route: Router, private http: HttpClient) { }
+  setRegistredUser(user: User) {
+    this.regitredUser = user;
+  }
+  getRegistredUser() {
+    return this.regitredUser;
+  }
   login(user: User) {
     return this.http.post<User>(this.apiURL + '/login', user, { observe: 'response' });
   }
@@ -40,9 +47,8 @@ export class AuthService {
   getToken(): string {
     return this.token;
   }
-  isTokenExpired(): Boolean
-  {
-    return this.helper.isTokenExpired(this.token); 
+  isTokenExpired(): Boolean {
+    return this.helper.isTokenExpired(this.token);
   }
   logout() {
     this.loggedUser = undefined!;
@@ -70,6 +76,13 @@ export class AuthService {
     if (!this.roles) //this.roles== undefiened
       return false;
     return (this.roles.indexOf('ADMIN') > -1);
+  }
+  registerUser(user: User) {
+    return this.http.post<User>(this.apiURL + '/register', user,
+      { observe: 'response' });
+  }
+  validateEmail(code: string) {
+    return this.http.get<User>(this.apiURL + '/verifyEmail/' + code);
   }
   /*setLoggedUserFromLocalStorage(login: string) {
     this.loggedUser = login;
